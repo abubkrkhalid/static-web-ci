@@ -1,77 +1,27 @@
+
 name: CI
 
 on:
   push:
-    branches: [ main ]
-
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out code
-        uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 20
 
-      - name: Static code analysis
-        run: npx --yes htmlhint "*.html"
-
-      - name: Unit tests
+      - name: Run unit tests
         run: node --test script.test.js
 
-      - name: Build website
-        run: |
-          mkdir dist
-          cp index.html style.css script.js dist/
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: website
-          path: dist/
-
-name: CI
-
-on:
-  push:
-    branches: [ main ]
-
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-
-      - name: Static code analysis
+      - name: Validate HTML
         run: npx --yes htmlhint "*.html"
-
-      - name: Unit tests
-        run: node --test script.test.js
-
-      - name: Build website
-        run: |
-          mkdir dist
-          cp index.html style.css script.js dist/
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: website
-          path: dist/
