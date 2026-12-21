@@ -1,5 +1,5 @@
 function greet(name) {
-  return "Hello, " + name + "!";
+return "Hello, " + name + "!";
 }
 
 // Display message in browser
